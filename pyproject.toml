@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "risk-investment-studio"
+version = "1.0.0"
+description = "Project appraisal, market risk, portfolio optimisation and stress testing in one application."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "S M Nazmuz Sakib", email = "sakibpedia@gmail.com"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Economics",
+]
+
+[project.scripts]
+risk-investment-studio = "risk_investment_studio.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["risk_investment_studio"]

@@ -109,8 +109,8 @@ def insight_stress_test(result: dict[str, Any]) -> str:
     return f"AI analyst: the shock {state} the VaR limit; stressed loss is {result['stressed_loss']}."
 
 ENGINES: dict[str, dict[str, Any]] = {
-    "cost_benefit": {"title": 'Cost Benefit', "analyze": engine_cost_benefit, "insight": insight_cost_benefit, "sample": {'cashflows': [-1000, 400, 500, 400], 'discount_rate': 0.08}},
-    "risk_econometrics": {"title": 'Risk Econometrics', "analyze": engine_risk_econometrics, "insight": insight_risk_econometrics, "sample": {'returns': [0.01, -0.02, 0.005, -0.03, 0.02, -0.01], 'confidence': 0.95}},
-    "portfolio_optimizer": {"title": 'Portfolio Optimizer', "analyze": engine_portfolio_optimizer, "insight": insight_portfolio_optimizer, "sample": {'asset_a': [0.01, 0.02, -0.01, 0.03], 'asset_b': [0.005, 0.004, 0.006, 0.003], 'risk_free': 0.001}},
-    "stress_test": {"title": 'Stress Test', "analyze": engine_stress_test, "insight": insight_stress_test, "sample": {'portfolio_value': 100000, 'shock_pct': 25, 'recovery_pct': 10, 'var_pct': 15}},
+    "cost_benefit": {"title": 'Cost Benefit', "desc": 'Net present value, internal rate of return and payback period.', "analyze": engine_cost_benefit, "insight": insight_cost_benefit, "sample": {'cashflows': [-1000, 400, 500, 400], 'discount_rate': 0.08}},
+    "risk_econometrics": {"title": 'Risk Econometrics', "desc": 'Value-at-risk, expected shortfall and volatility persistence.', "analyze": engine_risk_econometrics, "insight": insight_risk_econometrics, "sample": {'returns': [0.01, -0.02, 0.005, -0.03, 0.02, -0.01], 'confidence': 0.95}},
+    "portfolio_optimizer": {"title": 'Portfolio Optimizer', "desc": 'Find the risk-adjusted optimal two-asset weight using a grid search.', "analyze": engine_portfolio_optimizer, "insight": insight_portfolio_optimizer, "sample": {'asset_a': [0.01, 0.02, -0.01, 0.03], 'asset_b': [0.005, 0.004, 0.006, 0.003], 'risk_free': 0.001}},
+    "stress_test": {"title": 'Stress Test', "desc": 'Apply a negative shock and compute stressed loss and remaining value.', "analyze": engine_stress_test, "insight": insight_stress_test, "sample": {'portfolio_value': 100000, 'shock_pct': 25, 'recovery_pct': 10, 'var_pct': 15}},
 }

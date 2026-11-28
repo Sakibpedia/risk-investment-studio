@@ -21,8 +21,7 @@ def modules() -> list[str]:
 
 def analyze(module: str, data: dict[str, Any]) -> dict[str, Any]:
     """Run one module and return its result plus narrative insight."""
-    if module not in ENGINES:
-        raise ValueError(f"unknown module {module!r}; choose from {', '.join(modules())}")
+    validate(module, data)
     engine = ENGINES[module]
     result = engine["analyze"](data)
     return {"module": module, "title": engine["title"], "result": result,
@@ -92,3 +91,47 @@ th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid #1d355f}} th{{col
 small{{color:#8fb3dc;font-weight:normal}}
 </style></head><body><header><h1>Risk & Investment Studio</h1><p>Generated {now} · offline · auditable</p></header>
 {''.join(sections)}<footer>Copyright (c) 2026 S M Nazmuz Sakib · sakibpedia@gmail.com · MIT</footer></body></html>"""
+
+
+def validate(module: str, data: dict[str, Any]) -> bool:
+    """Check that a dataset carries every key the module needs."""
+    if module not in ENGINES:
+        raise ValueError(f"unknown module {module!r}; choose from {', '.join(modules())}")
+    missing = [key for key in ENGINES[module]["sample"] if key not in data]
+    if missing:
+        raise ValueError(f"{module} requires {', '.join(missing)}")
+    return True
+
+
+def load_data(path: str | Path) -> dict[str, Any]:
+    """Load JSON, or a CSV whose columns become lists of values."""
+    source = Path(path)
+    if source.suffix.lower() == ".csv":
+        import csv
+
+        with source.open(newline="", encoding="utf-8-sig") as handle:
+            rows = list(csv.DictReader(handle))
+        return {key: [row[key] for row in rows] for key in rows[0]} if rows else {}
+    return json.loads(source.read_text(encoding="utf-8"))
+
+
+def explain(module: str) -> str:
+    """Describe a module, its input keys and its analytical engine."""
+    if module not in ENGINES:
+        raise ValueError(f"unknown module {module!r}; choose from {', '.join(modules())}")
+    engine = ENGINES[module]
+    keys = ", ".join(engine["sample"])
+    return f"{engine['title']}: {engine['desc']} Required keys: {keys}."
+
+
+def self_test() -> list[tuple[str, str, str]]:
+    """Run every bundled engine against its example and report PASS/FAIL."""
+    results = []
+    for name, engine in ENGINES.items():
+        try:
+            analyze(name, engine["sample"])
+            results.append((name, "PASS", "example analysed"))
+        except Exception as exc:  # noqa: BLE001 - a self-test must report every failure
+            results.append((name, "FAIL", str(exc)))
+    return results
+

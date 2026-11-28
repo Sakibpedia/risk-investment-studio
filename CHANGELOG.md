@@ -2,7 +2,7 @@
 
 All notable changes to Risk & Investment Studio are documented here.
 
-## [1.1.0]
+## [1.1.1]
 
 ### Added
 - Unified multi-engine application with 11 analytical modules.
@@ -11,6 +11,7 @@ All notable changes to Risk & Investment Studio are documented here.
 - Self-contained HTML/SVG reports with inline styling and provenance.
 - CSV input support, key validation with actionable errors, and batch processing.
 - Detailed `USE_CASES.md` guide with ten workflows.
+- Hardened CLI error handling so malformed numbers produce a clean exit-2 diagnostic instead of a traceback.
 
 ### Changed
 - Merged the earlier single-purpose tools into one auditable application framework.

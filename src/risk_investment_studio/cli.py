@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .analysis import analyze, batch, explain, load_data, modules, render_html, self_test, validate
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -74,8 +74,10 @@ def main(argv: list[str] | None = None) -> int:
             print(explain(args.module))
             return 0
         if args.command == "validate":
-            validate(args.module, load_data(args.input))
-            print(f"{args.module}: input is valid")
+            data = load_data(args.input)
+            validate(args.module, data)
+            analyze(args.module, data)
+            print(f"{args.module}: input is valid and analysed")
             return 0
         if args.command == "run":
             data = load_data(args.input)
@@ -103,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
             args.output.write_text(render_html([analyze(args.module, data)]), encoding="utf-8")
             print(f"report written to {args.output}")
             return 0
-    except (ValueError, OSError, json.JSONDecodeError) as exc:
+    except Exception as exc:  # noqa: BLE001 - a CLI must never dump a traceback
         return _fail(str(exc))
     return _fail(f"unknown command {args.command!r}")
 

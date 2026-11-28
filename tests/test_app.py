@@ -79,6 +79,23 @@ def test_explain_mentions_required_keys():
     assert "Required keys" in text
 
 
+def test_cli_never_dumps_a_traceback(tmp_path, capsys):
+    name = modules()[0]
+    sample = ENGINES[name]["sample"]
+    bad_key = next(iter(sample))
+    broken = dict(sample)
+    broken[bad_key] = "not-a-number"
+    path = tmp_path / "broken.json"
+    import json as _json
+
+    path.write_text(_json.dumps(broken), encoding="utf-8")
+
+    assert main(["run", name, str(path)]) == 2
+    captured = capsys.readouterr()
+    assert "error:" in captured.err
+    assert "Traceback" not in captured.err
+
+
 def test_gui_builds_and_runs_an_analysis():
     tkinter = pytest.importorskip("tkinter")
     from risk_investment_studio.gui import build_app

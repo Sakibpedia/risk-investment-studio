@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "risk-investment-studio"
-version = "1.0.0"
+version = "1.1.0"
 description = "Project appraisal, market risk, portfolio optimisation and stress testing in one application."
 readme = "README.md"
 requires-python = ">=3.10"
